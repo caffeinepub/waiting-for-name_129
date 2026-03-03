@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Warm scholarly palette - light mode */
+    --background: 0.98 0.01 75;
+    --foreground: 0.25 0.02 255;
+    --card: 0.995 0.008 85;
+    --card-foreground: 0.25 0.02 255;
+    --popover: 1 0.005 90;
+    --popover-foreground: 0.25 0.02 255;
+    --primary: 0.45 0.14 245;
+    --primary-foreground: 0.99 0.005 90;
+    --secondary: 0.92 0.015 75;
+    --secondary-foreground: 0.28 0.025 250;
+    --muted: 0.94 0.012 80;
+    --muted-foreground: 0.52 0.025 250;
+    --accent: 0.68 0.14 55;
+    --accent-foreground: 0.99 0.005 90;
+    --success: 0.65 0.11 155;
+    --success-foreground: 0.99 0.005 90;
+    --warning: 0.72 0.15 75;
+    --warning-foreground: 0.25 0.02 255;
+    --destructive: 0.58 0.20 25;
+    --destructive-foreground: 0.99 0.005 90;
+    --border: 0.88 0.015 250;
+    --input: 0.90 0.015 250;
+    --ring: 0.45 0.14 245;
+    --chart-1: 0.65 0.15 245;
+    --chart-2: 0.68 0.14 55;
+    --chart-3: 0.65 0.11 155;
+    --chart-4: 0.58 0.16 320;
+    --chart-5: 0.60 0.18 185;
+    /* GPA Classification Colors */
+    --gpa-first: 0.68 0.14 55;
+    --gpa-second-upper: 0.65 0.11 155;
+    --gpa-second-lower: 0.60 0.18 185;
+    --gpa-third: 0.72 0.15 75;
+    --gpa-pass: 0.52 0.08 250;
+    --gpa-fail: 0.58 0.20 25;
+  }
+
+  .dark {
+    /* Deep academic night mode */
+    --background: 0.18 0.02 255;
+    --foreground: 0.96 0.01 85;
+    --card: 0.22 0.025 250;
+    --card-foreground: 0.96 0.01 85;
+    --popover: 0.25 0.025 250;
+    --popover-foreground: 0.96 0.01 85;
+    --primary: 0.65 0.15 245;
+    --primary-foreground: 0.98 0.005 90;
+    --secondary: 0.28 0.025 250;
+    --secondary-foreground: 0.92 0.015 85;
+    --muted: 0.30 0.025 250;
+    --muted-foreground: 0.65 0.02 255;
+    --accent: 0.70 0.15 55;
+    --accent-foreground: 0.15 0.02 255;
+    --success: 0.68 0.12 155;
+    --success-foreground: 0.15 0.02 255;
+    --warning: 0.75 0.16 75;
+    --warning-foreground: 0.15 0.02 255;
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.98 0.005 90;
+    --border: 0.32 0.025 250;
+    --input: 0.35 0.025 250;
+    --ring: 0.65 0.15 245;
+    --chart-1: 0.65 0.15 245;
+    --chart-2: 0.70 0.15 55;
+    --chart-3: 0.68 0.12 155;
+    --chart-4: 0.62 0.18 320;
+    --chart-5: 0.64 0.20 185;
+    /* GPA Classification Colors - Dark */
+    --gpa-first: 0.70 0.15 55;
+    --gpa-second-upper: 0.68 0.12 155;
+    --gpa-second-lower: 0.64 0.20 185;
+    --gpa-third: 0.75 0.16 75;
+    --gpa-pass: 0.58 0.10 250;
+    --gpa-fail: 0.62 0.22 25;
+  }
+
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: 'liga' 1, 'kern' 1;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  }
+  
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  .animate-count-up {
+    animation: countUp 0.6s ease-out;
+  }
+
+  @keyframes countUp {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .transition-gpa {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
